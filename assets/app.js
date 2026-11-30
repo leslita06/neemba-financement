@@ -195,7 +195,7 @@ function offreHTML(o){
   '</tbody></table>'+
   '<p>Scénario retenu : <b>'+SC_NOM[o.sc]+'</b>. Hypothèse d\'activité : '+S.heures+' h facturées par mois à '+F(S.tarif)+' de l\'heure.</p>'+
   '<p>Prochaine étape : votre commercial Neemba vous recontacte pour confirmer la configuration de la machine et vous présenter l\'offre COFIMBA définitive.</p>'+
-  '<p class="nb">Données fictives de démonstration. Prix, taux et frais indicatifs, hors taxes, sans valeur d\'offre ferme. La décision de financement relève de COFIMBA, en partenariat avec le groupe COFINA. Proposé par Démonstration préparée par Yelema.</p></div>';
+  '<p class="nb">Données fictives de démonstration. Prix, taux et frais indicatifs, hors taxes, sans valeur d\'offre ferme. La décision de financement relève de COFIMBA, en partenariat avec le groupe COFINA. Démonstration préparée par Yelema.</p></div>';
 }
 
 /* ================== Portefeuille ================== */
