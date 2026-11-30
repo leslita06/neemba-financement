@@ -1,4 +1,4 @@
-@font-face{font-family:Inter;src:url(Inter.ttf?v=2) format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(Inter.ttf?v=3) format("truetype");font-weight:100 900;font-display:swap}
 :root{--nuit:#25455E;--fonce:#143852;--bleu:#003B83;--or:#B39843;--jaune:#FDC911;--gris:#8C8C8C;--fond:#F6F6F6;--ligne:#E3E7EC;--txt:#1B2733;--doux:#5E6B78;
 --s-sim:#8C8C8C;--s-rec:#3B82C4;--s-etu:#E0A21A;--s-acc:#1F9D6B;--s-liv:#143852;--r:14px}
 *{box-sizing:border-box}
