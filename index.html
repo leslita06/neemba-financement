@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#143852">
+<title>Neemba, financement COFIMBA : simulateur et portefeuille</title>
+<link rel="icon" href="assets/logo-neemba.svg?v=1">
+<link rel="stylesheet" href="assets/app.css?v=1">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <img class="logo" src="assets/logo-neemba.svg?v=1" alt="Neemba" width="123" height="36">
+    <div class="ttl">
+      <b>Solutions de financement</b>
+      <span>COFIMBA, en partenariat avec le groupe COFINA</span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab on" data-tab="sim" role="tab"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h8"/></svg><span>Simulateur client</span></button>
+      <button class="tab" data-tab="pf" role="tab"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 17V9M11 17V5M16 17v-6M21 17v-3"/></svg><span>Portefeuille Neemba</span></button>
+    </nav>
+    <span class="demo-badge">Données fictives de démonstration</span>
+  </div>
+</header>
+
+<main>
+<!-- ============ SIMULATEUR ============ -->
+<section id="v-sim" class="view on">
+  <div class="hero">
+    <div>
+      <h1>Votre engin, financé à votre rythme</h1>
+      <p>Choisissez une machine, ajustez l'apport et la durée : comparez en direct l'achat comptant, le crédit COFIMBA et la location longue durée, puis vérifiez que la machine paie sa mensualité.</p>
+    </div>
+    <div class="hero-kpi" id="heroKpi"></div>
+  </div>
+
+  <div class="grid-sim">
+    <aside class="card cfg">
+      <h2><i class="ic">1</i>Votre projet</h2>
+      <label class="lbl">Machine</label>
+      <div class="machines" id="machines"></div>
+
+      <div class="row-lbl"><label class="lbl" for="apport">Apport</label><b id="apportV"></b></div>
+      <input type="range" id="apport" min="0" max="50" step="5" value="20">
+      <div class="hint" id="apportF"></div>
+
+      <div class="row-lbl"><label class="lbl" for="duree">Durée</label><b id="dureeV"></b></div>
+      <input type="range" id="duree" min="12" max="48" step="6" value="36">
+      <div class="ticks"><span>12</span><span>24</span><span>36</span><span>48 mois</span></div>
+
+      <label class="lbl">Formule</label>
+      <div class="seg" id="formule">
+        <button data-f="0" class="on">Machine seule</button>
+        <button data-f="1">Avec entretien</button>
+        <button data-f="2">Entretien et assurance</button>
+      </div>
+      <div class="hint" id="formuleH"></div>
+
+      <button class="btn gold big" id="btnOffre"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Recevoir mon offre</button>
+      <p class="mini">Taux, frais et prix indicatifs et fictifs, montants hors taxes. Simulation sans valeur d'offre ferme.</p>
+    </aside>
+
+    <div class="col-res">
+      <div class="card">
+        <h2><i class="ic">2</i>Trois façons de l'acquérir</h2>
+        <div class="scen" id="scen"></div>
+      </div>
+      <div class="card">
+        <div class="h-row"><h2>Décaissements cumulés</h2><span class="legend-note">Ce que vous avez payé, mois après mois</span></div>
+        <div class="chart-box"><canvas id="chCumul"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card renta">
+    <div class="h-row"><h2><i class="ic">3</i>Votre machine paie-t-elle sa mensualité ?</h2></div>
+    <div class="grid-renta">
+      <div>
+        <div class="row-lbl"><label class="lbl" for="heures">Heures facturées par mois</label><b id="heuresV"></b></div>
+        <input type="range" id="heures" min="40" max="400" step="10" value="140">
+        <div class="row-lbl"><label class="lbl" for="tarif">Tarif horaire facturé (FCFA HT)</label></div>
+        <input type="number" id="tarif" class="inp" min="1000" step="1000" value="25000" inputmode="numeric">
+        <div class="row-lbl"><label class="lbl" for="charges">Carburant, opérateur et usure</label><b id="chargesV"></b></div>
+        <input type="range" id="charges" min="10" max="70" step="5" value="35">
+        <label class="lbl">Scénario comparé</label>
+        <div class="seg sm" id="rScen">
+          <button data-s="cash">Comptant</button>
+          <button data-s="cred" class="on">COFIMBA</button>
+          <button data-s="loc">Location</button>
+        </div>
+        <div class="verdict" id="verdict"></div>
+      </div>
+      <div class="chart-box tall"><canvas id="chRenta"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PORTEFEUILLE ============ -->
+<section id="v-pf" class="view">
+  <div class="pf-head">
+    <div>
+      <h1>Portefeuille COFIMBA en cours</h1>
+      <p>Suivi des dossiers de financement des clients PME, de la simulation à la livraison, avec l'échéancier des 3 prochains mois et les relances programmées. Situation au 30 novembre 2026.</p>
+    </div>
+    <div class="filters">
+      <label><span>Site</span><select id="fSite"><option value="">Tous les sites</option></select></label>
+      <label><span>Secteur</span><select id="fSect"><option value="">Tous les secteurs</option></select></label>
+      <label><span>Machine</span><select id="fMach"><option value="">Toutes les machines</option></select></label>
+      <button class="btn ghost" id="fReset">Réinitialiser</button>
+    </div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+  <div class="pipe" id="pipe"></div>
+
+  <div class="grid-ch">
+    <div class="card"><h2>Dossiers par statut</h2><div class="chart-box"><canvas id="chStat"></canvas></div></div>
+    <div class="card"><h2>Échéancier des 3 prochains mois</h2><div class="chart-box"><canvas id="chEch"></canvas></div></div>
+    <div class="card"><h2>Montant financé par site</h2><div class="chart-box"><canvas id="chSite"></canvas></div></div>
+    <div class="card"><h2>Montant financé par secteur</h2><div class="chart-box"><canvas id="chSect"></canvas></div></div>
+  </div>
+
+  <div class="grid-pf">
+    <div class="card">
+      <div class="h-row"><h2>Dossiers</h2><span class="legend-note" id="nbDos"></span></div>
+      <div class="tbl-wrap"><table class="tbl" id="tbl">
+        <thead><tr><th>Dossier</th><th>Client et site</th><th>Machine</th><th class="r">Financé</th><th>Statut</th><th>Prochaine étape</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <div class="h-row"><h2>Relances automatiques prévues</h2></div>
+      <p class="mini">Avant chaque échéance : un rappel courtois à J-5 par SMS et e-mail, puis un second à J+3 seulement si le règlement n'est pas constaté. Aucun envoi réel dans cette démonstration.</p>
+      <ul class="rel" id="rel"></ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span>Données fictives de démonstration. Prix, taux et frais indicatifs. Aucune étude de solvabilité n'est réalisée par cet outil : la décision de financement relève de COFIMBA.</span>
+  <span class="by">Proposé par Yelema, maquette non publiée</span>
+</footer>
+
+<!-- Tiroir dossier -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dr-h"><b id="drT"></b><button class="x" id="drX" aria-label="Fermer">&times;</button></div>
+  <div class="dr-b" id="drB"></div>
+</aside>
+
+<!-- Modale offre -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="mbox">
+    <div class="dr-h"><b id="mT">Recevoir mon offre indicative</b><button class="x" id="mX" aria-label="Fermer">&times;</button></div>
+    <form id="form" novalidate>
+      <div class="f2">
+        <label>Entreprise<input name="ent" required placeholder="Raison sociale"></label>
+        <label>Contact<input name="contact" required placeholder="Nom et prénom"></label>
+        <label>Téléphone ou e-mail<input name="tel" required placeholder="07 00 00 00 00"></label>
+        <label>Secteur<select name="sect" required>
+          <option value="">Choisir</option><option>BTP</option><option>Mines et carrières</option><option>Énergie</option><option>Agro-industrie</option><option>Logistique</option>
+        </select></label>
+        <label>Machine choisie<select name="mach" id="fmMach"></select></label>
+        <label>Scénario<select name="scen" id="fmScen">
+          <option value="cred">Financement COFIMBA</option><option value="loc">Location longue durée</option><option value="cash">Achat comptant</option>
+        </select></label>
+      </div>
+      <p class="mini">Nous ne demandons ici aucune pièce d'identité ni donnée financière. Votre commercial vous recontacte pour la suite.</p>
+      <div class="err" id="fErr"></div>
+      <div class="m-act"><button type="button" class="btn ghost" id="mCancel">Annuler</button><button type="submit" class="btn gold">Générer mon offre</button></div>
+    </form>
+    <div id="done" hidden>
+      <div class="ok"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3L17 9"/></svg><div><b>Dossier transmis à votre commercial</b><span>Simulation : aucun envoi réel n'a eu lieu.</span></div></div>
+      <div id="offrePrev"></div>
+      <div class="m-act"><button type="button" class="btn ghost" id="mClose">Fermer</button><button type="button" class="btn" id="btnPrint"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Imprimer en PDF</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="print"></div>
+<div class="toast" id="toast"></div>
+
+<script src="assets/chart.umd.min.js?v=1"></script>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>
