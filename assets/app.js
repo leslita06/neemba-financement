@@ -65,7 +65,7 @@ function calc(){
 var chCumul, chRenta;
 function buildMachines(){
   $('#machines').innerHTML = MACH.map(function(m,i){
-    return '<button class="mc'+(i===S.m?' on':'')+'" data-m="'+i+'"><span class="mc-ph" style="background-image:url(assets/img/'+m.img+'.jpg?v=3)"><span class="mc-ic">'+ICON[m.ic]+'</span></span><span class="mc-t"><b>'+esc(m.nom)+'</b><span>'+M(m.prix)+' HT</span></span></button>';
+    return '<button class="mc'+(i===S.m?' on':'')+'" data-m="'+i+'"><span class="mc-ph" style="background-image:url(assets/img/'+m.img+'.jpg?v=4)"><span class="mc-ic">'+ICON[m.ic]+'</span></span><span class="mc-t"><b>'+esc(m.nom)+'</b><span>'+M(m.prix)+' HT</span></span></button>';
   }).join('');
   $('#fmMach').innerHTML = MACH.map(function(m,i){return '<option value="'+i+'">'+esc(m.nom)+'</option>';}).join('');
 }
@@ -83,7 +83,7 @@ function renderSim(){
     '<div class="hk"><span>Mensualité COFIMBA</span><b id="hk1"></b></div>'+
     '<div class="hk"><span>Loyer location</span><b id="hk2"></b></div>';
   anim($('#hk0'), r.prix, M); anim($('#hk1'), r.cred.mens, M); anim($('#hk2'), r.loc.mens, M);
-  $('#heroPhoto').style.backgroundImage = 'url(assets/img/'+r.m.img+'.jpg?v=3)';
+  $('#heroPhoto').style.backgroundImage = 'url(assets/img/'+r.m.img+'.jpg?v=4)';
   $('#heroPhoto').setAttribute('data-n', r.m.nom);
 
   var minTot = Math.min(r.cash.total, r.cred.total, r.loc.total);
@@ -507,7 +507,7 @@ function finIA(b){
     var on = k===d.sc;
     return '<div class="alt'+(on?' on':'')+'"><i style="background:'+COL[k]+'"></i><b>'+SC_NOM[k]+'</b><span>'+(k==='cash'? M(T.alt.cash)+' à la commande' : M(T.altM[k])+' par mois')+'</span>'+(on?'<em>Choisi</em>':'')+'</div>';
   }).join('');
-  var ph = c.lignes.map(function(l){ return '<div class="ia-m"><span class="ia-mph" style="background-image:url(assets/img/'+l.m.img+'.jpg?v=3)">'+(l.q>1?'<em>× '+l.q+'</em>':'')+'</span><b>'+esc(l.m.nom)+'</b><span>'+M(l.r.prix)+' HT l\'unité</span></div>'; }).join('');
+  var ph = c.lignes.map(function(l){ return '<div class="ia-m"><span class="ia-mph" style="background-image:url(assets/img/'+l.m.img+'.jpg?v=4)">'+(l.q>1?'<em>× '+l.q+'</em>':'')+'</span><b>'+esc(l.m.nom)+'</b><span>'+M(l.r.prix)+' HT l\'unité</span></div>'; }).join('');
   $('#iaOut').innerHTML =
    '<div class="card ia-res">'+
      '<div class="ia-head"><div><span class="eyebrow">Recommandation de l\'agent</span><h2>'+SC_NOM[d.sc]+' sur '+d.duree+' mois</h2><p class="mini" style="margin:2px 0 0">'+esc(client)+' · '+b.sect+' · '+(b.lieu||b.site)+' · site Neemba de '+b.site+'</p></div><span class="ia-badge"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>Agent IA</span></div>'+
