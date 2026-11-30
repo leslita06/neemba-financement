@@ -6,34 +6,86 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#143852">
 <title>Neemba, financement COFIMBA : simulateur et portefeuille</title>
-<link rel="icon" href="assets/logo-neemba.svg?v=1">
-<link rel="stylesheet" href="assets/app.css?v=1">
+<link rel="icon" href="assets/logo-neemba.svg?v=2">
+<link rel="stylesheet" href="assets/app.css?v=2">
 </head>
 <body>
 <header class="top">
   <div class="top-in">
-    <img class="logo" src="assets/logo-neemba.svg?v=1" alt="Neemba" width="123" height="36">
+    <img class="logo" src="assets/logo-neemba.svg?v=2" alt="Neemba" width="123" height="36">
     <div class="ttl">
       <b>Solutions de financement</b>
       <span>COFIMBA, en partenariat avec le groupe COFINA</span>
     </div>
     <nav class="tabs" role="tablist">
-      <button class="tab on" data-tab="sim" role="tab"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h8"/></svg><span>Simulateur client</span></button>
-      <button class="tab" data-tab="pf" role="tab"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 17V9M11 17V5M16 17v-6M21 17v-3"/></svg><span>Portefeuille Neemba</span></button>
+      <button class="tab on" data-tab="ia" role="tab"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Conseiller IA</span></button>
+      <button class="tab" data-tab="sim" role="tab"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h8"/></svg><span>Simulateur</span></button>
+      <button class="tab" data-tab="pf" role="tab"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 17V9M11 17V5M16 17v-6M21 17v-3"/></svg><span>Portefeuille</span></button>
     </nav>
     <span class="demo-badge">Données fictives de démonstration</span>
   </div>
 </header>
 
 <main>
+<!-- ============ CONSEILLER IA ============ -->
+<section id="v-ia" class="view on">
+  <div class="ia-hero">
+    <div class="ia-hero-txt">
+      <span class="eyebrow"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>Agent IA, conseiller financement</span>
+      <h1>Décrivez le projet du client, l'agent prépare le financement</h1>
+      <p>Le commercial écrit comme il parle. L'agent choisit le bon montage COFIMBA, explique pourquoi en trois lignes, prépare l'offre et l'e-mail au client, puis programme la relance dans le portefeuille.</p>
+    </div>
+    <div class="impact" id="impact">
+      <div class="imp"><span class="imp-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><b><em data-count="10">0</em> min</b><span>pour une offre chiffrée, au lieu de 2 jours</span></div>
+      <div class="imp"><span class="imp-ic"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><b><em data-count="35">0</em> %</b><span>des simulations deviennent un dossier, contre 20 %</span></div>
+      <div class="imp"><span class="imp-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.6L16 9.5"/></svg></span><b><em data-count="100">0</em> %</b><span>des relances faites à la date prévue</span></div>
+      <p class="imp-note">Objectifs de démonstration, chiffres fictifs.</p>
+    </div>
+  </div>
+
+  <div class="chain" id="chain">
+    <div class="ch-step"><span class="ch-ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></span><div><b>Vendre</b><span>Le commercial trouve le besoin et la machine</span></div></div>
+    <i class="ch-arrow"></i>
+    <div class="ch-step on"><span class="ch-ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><div><b>Financer avec COFIMBA</b><span>L'agent choisit le montage, l'offre et l'e-mail</span></div><em class="ch-here">L'agent intervient ici</em></div>
+    <i class="ch-arrow"></i>
+    <div class="ch-step"><span class="ch-ic"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><div><b>Livrer</b><span>Mise en route, entretien Neemba</span></div></div>
+    <i class="ch-arrow"></i>
+    <div class="ch-step"><span class="ch-ic"><svg viewBox="0 0 24 24"><path d="M3 7h18v10H3z"/><circle cx="12" cy="12" r="2.5"/></svg></span><div><b>Encaisser</b><span>Échéances suivies, rappels automatiques</span></div></div>
+  </div>
+
+  <div class="ia-grid">
+    <div class="card ia-in">
+      <h2><i class="ic">1</i>Le projet, en langage courant</h2>
+      <textarea id="iaTxt" rows="5" placeholder="Exemple : carrière à Bouaké, 2 chargeuses, trésorerie serrée, contrat de 3 ans avec la mine"></textarea>
+      <div class="chips" id="iaChips">
+        <button data-t="Carrières du Bandama, carrière à Bouaké, 2 chargeuses, trésorerie serrée, contrat de 3 ans avec la mine">Carrière à Bouaké</button>
+        <button data-t="Eburnie Routes, chantier routier à San Pedro, une niveleuse et un compacteur pour 8 mois seulement, trésorerie tendue">Chantier routier de 8 mois</button>
+        <button data-t="Agro Sassandra, usine de cacao à Abidjan, 2 chariots élévateurs, trésorerie confortable, apport de 30 %">Entrepôt de cacao</button>
+        <button data-t="Solaire Nord Énergie à Korhogo, un groupe électrogène 250 kVA, contrat de 4 ans avec la mairie, peu de trésorerie">Groupe électrogène à Korhogo</button>
+      </div>
+      <button class="btn gold big" id="iaGo"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>Préparer le financement</button>
+      <p class="mini">Sans notation du client ni contrôle d'identité : l'agent raisonne sur le projet et la machine, la décision de crédit reste à COFIMBA. Agent simulé dans la page, aucune donnée ne sort.</p>
+      <ol class="ia-steps" id="iaSteps"></ol>
+    </div>
+    <div class="ia-out" id="iaOut">
+      <div class="card ia-empty">
+        <img src="assets/img/cp.jpg?v=2" alt="" loading="lazy">
+        <div><b>Le résultat s'affiche ici</b><span>Choisissez un exemple ou écrivez le projet de votre client, puis lancez l'agent.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ SIMULATEUR ============ -->
-<section id="v-sim" class="view on">
+<section id="v-sim" class="view">
   <div class="hero">
-    <div>
+    <div class="hero-photo" id="heroPhoto"></div>
+    <div class="hero-txt">
+      <span class="eyebrow">Simulateur client</span>
       <h1>Votre engin, financé à votre rythme</h1>
       <p>Choisissez une machine, ajustez l'apport et la durée : comparez en direct l'achat comptant, le crédit COFIMBA et la location longue durée, puis vérifiez que la machine paie sa mensualité.</p>
-    </div>
     <div class="hero-kpi" id="heroKpi"></div>
+    </div>
   </div>
 
   <div class="grid-sim">
@@ -141,7 +193,7 @@
 
 <footer class="foot">
   <span>Données fictives de démonstration. Prix, taux et frais indicatifs. Aucune étude de solvabilité n'est réalisée par cet outil : la décision de financement relève de COFIMBA.</span>
-  <span class="by">Démonstration préparée par Yelema</span>
+  <span class="by">Photos Pexels, libres de droits, engins sans marque visible. Démonstration préparée par Yelema</span>
 </footer>
 
 <!-- Tiroir dossier -->
@@ -183,7 +235,7 @@
 <div id="print"></div>
 <div class="toast" id="toast"></div>
 
-<script src="assets/chart.umd.min.js?v=1"></script>
-<script src="assets/app.js?v=1"></script>
+<script src="assets/chart.umd.min.js?v=2"></script>
+<script src="assets/app.js?v=2"></script>
 </body>
 </html>
